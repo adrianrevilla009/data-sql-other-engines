@@ -31,3 +31,18 @@ The schema is mounted at `/schema.sql` but is not run automatically. `schema.sql
 ## When not to use it
 - For production without a license budget; consider Express or another engine.
 - When you need default row-versioning reads: this lab sets nothing beyond the engine defaults.
+
+## Files
+| File | Purpose |
+| --- | --- |
+| `compose.yaml` | SQL Server 2022 CU14 Developer edition, `ACCEPT_EULA=Y`, `schema.sql` mounted at `/schema.sql` |
+| `schema.sql` | `orders` table, seed rows, `OFFSET/FETCH` query and the `UPDLOCK, READPAST` query |
+| `verify.sh` | `docker compose config -q` plus a grep for `READPAST` |
+
+## Requirements
+Bash and Docker Compose v2 for `verify.sh`; a running Docker daemon and port 1433 only for the live run. `DB_PASSWORD`, if set, must also be passed to `sqlcmd` in place of the default `Lab-only-Pass1`.
+
+## Related
+- [`oracle-notes`](../oracle-notes) and [`mysql-vs-postgres`](../mysql-vs-postgres) for the same table in other dialects.
+- [`db-engine-selection-matrix`](../db-engine-selection-matrix) for how SQL Server compares on license, isolation and best fit.
+- Back to the [repository README](../README.md).

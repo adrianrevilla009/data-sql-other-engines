@@ -26,3 +26,19 @@ Not run end to end: the Docker daemon was not available when this README was wri
 ## When not to use it
 - For a performance comparison of the two engines.
 - When you have already committed to one engine and only need its own docs.
+
+## Files
+| File | Purpose |
+| --- | --- |
+| `compose.yaml` | MySQL 8.4.3 and PostgreSQL 16.4, each mounting its schema as an init script |
+| `schema-mysql.sql` / `schema-postgres.sql` | The `orders` table and three seed rows per dialect |
+| `queries.md` | Table of dialect differences (pagination, identity, upsert, row lock) |
+| `verify.sh` | `docker compose config -q`, then the live paged query when a daemon is reachable |
+
+## Requirements
+Docker with Compose v2 and Bash. Free ports 3306 and 5432.
+
+## Related
+- [`oracle-notes`](../oracle-notes), [`sqlserver-notes`](../sqlserver-notes) and [`newsql-cockroachdb`](../newsql-cockroachdb) for the other dialects.
+- [`db-engine-selection-matrix`](../db-engine-selection-matrix) for the side-by-side summary.
+- Back to the [repository README](../README.md).

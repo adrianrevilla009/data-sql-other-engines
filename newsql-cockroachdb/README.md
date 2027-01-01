@@ -26,3 +26,18 @@ Not run end to end: the Docker daemon was not available when this README was wri
 ## When not to use it
 - For single-region workloads that fit one PostgreSQL primary.
 - For latency-sensitive OLTP that does not need horizontal scale.
+
+## Files
+| File | Purpose |
+| --- | --- |
+| `compose.yaml` | CockroachDB v24.2.3 `start-single-node --insecure`, `schema.sql` mounted at `/schema.sql` |
+| `schema.sql` | Creates the `orders` database and table, inserts three rows and runs the paged query |
+| `verify.sh` | `docker compose config -q`, then loads the schema when a daemon is reachable |
+
+## Requirements
+Docker with Compose v2 and Bash. Free ports 26257 (SQL) and 8080 (admin UI, reachable at `http://localhost:8080` while the container runs).
+
+## Related
+- [`mysql-vs-postgres`](../mysql-vs-postgres) for the PostgreSQL schema this one is wire-compatible with.
+- [`db-engine-selection-matrix`](../db-engine-selection-matrix) for how CockroachDB compares on license, isolation and best fit.
+- Back to the [repository README](../README.md).

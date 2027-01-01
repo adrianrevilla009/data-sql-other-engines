@@ -29,3 +29,16 @@ The optional argument is matched against the `best_for` column.
 ## When not to use it
 - As a substitute for a proof of concept with your own workload.
 - For licensing decisions; ask the vendor.
+
+## Files
+| File | Purpose |
+| --- | --- |
+| `matrix.csv` | One row per engine with the columns `engine`, `license`, `pagination`, `identity`, `skip_locked`, `default_isolation`, `best_for` |
+| `verify.py` | Validates the CSV and filters engines by a keyword in `best_for` |
+
+## Requirements
+Python 3 (standard library only: `csv`, `pathlib`, `sys`). No Docker needed.
+
+## Related
+- The schemas it summarises: [`mysql-vs-postgres`](../mysql-vs-postgres), [`oracle-notes`](../oracle-notes), [`sqlserver-notes`](../sqlserver-notes), [`newsql-cockroachdb`](../newsql-cockroachdb).
+- Back to the [repository README](../README.md).

@@ -31,3 +31,18 @@ The image `gvenzl/oracle-free:23.5-slim` runs `schema.sql` on first start as the
 ## When not to use it
 - For a new project with no existing Oracle estate; licensing outweighs most benefits.
 - For a production licensing decision: ask the vendor.
+
+## Files
+| File | Purpose |
+| --- | --- |
+| `compose.yaml` | Oracle Free 23ai (`gvenzl/oracle-free:23.5-slim`), creates user `lab` and mounts `schema.sql` as an init script |
+| `schema.sql` | `orders` table, three inserts, `COMMIT` and the `FETCH NEXT` paged query |
+| `verify.sh` | `docker compose config -q` plus a grep for `FETCH NEXT` |
+
+## Requirements
+Bash and Docker Compose v2 for `verify.sh`; a running Docker daemon and port 1521 only for the live run.
+
+## Related
+- [`mysql-vs-postgres`](../mysql-vs-postgres) and [`sqlserver-notes`](../sqlserver-notes), which express the same table and query in other dialects.
+- [`db-engine-selection-matrix`](../db-engine-selection-matrix) for how Oracle compares on license, isolation and best fit.
+- Back to the [repository README](../README.md).
